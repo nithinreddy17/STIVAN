@@ -38,46 +38,45 @@ const FloatingToggleButton = ({ isOpen, onClick, unreadCount = 0 }) => {
     });
   };
 
-  const handleMouseMove = (e) => {
-    if (!isDragging) return;
-
-    const deltaX = Math.abs(e.clientX - (position.x + dragStart.x));
-    const deltaY = Math.abs(e.clientY - (position.y + dragStart.y));
-
-    // Check if movement exceeds threshold
-    if (deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD) {
-      setHasMoved(true);
-    }
-
-    if (hasMoved || deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD) {
-      const buttonWidth = buttonRef.current?.offsetWidth || 64;
-      const buttonHeight = buttonRef.current?.offsetHeight || 64;
-
-      // Calculate new position
-      let newX = e.clientX - dragStart.x;
-      let newY = e.clientY - dragStart.y;
-
-      // Enforce viewport boundaries
-      newX = Math.max(0, Math.min(newX, window.innerWidth - buttonWidth));
-      newY = Math.max(0, Math.min(newY, window.innerHeight - buttonHeight));
-
-      setPosition({ x: newX, y: newY });
-    }
-  };
-
-  const handleMouseUp = (e) => {
-    if (isDragging) {
-      setIsDragging(false);
-      
-      // Only trigger onClick if the button wasn't dragged
-      if (!hasMoved) {
-        onClick(e);
-      }
-    }
-  };
-
-  // Add global event listeners
   useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isDragging) return;
+  
+      const deltaX = Math.abs(e.clientX - (position.x + dragStart.x));
+      const deltaY = Math.abs(e.clientY - (position.y + dragStart.y));
+  
+      // Check if movement exceeds threshold
+      if (deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD) {
+        setHasMoved(true);
+      }
+  
+      if (hasMoved || deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD) {
+        const buttonWidth = buttonRef.current?.offsetWidth || 64;
+        const buttonHeight = buttonRef.current?.offsetHeight || 64;
+  
+        // Calculate new position
+        let newX = e.clientX - dragStart.x;
+        let newY = e.clientY - dragStart.y;
+  
+        // Enforce viewport boundaries
+        newX = Math.max(0, Math.min(newX, window.innerWidth - buttonWidth));
+        newY = Math.max(0, Math.min(newY, window.innerHeight - buttonHeight));
+  
+        setPosition({ x: newX, y: newY });
+      }
+    };
+  
+    const handleMouseUp = (e) => {
+      if (isDragging) {
+        setIsDragging(false);
+        
+        // Only trigger onClick if the button wasn't dragged
+        if (!hasMoved) {
+          onClick(e);
+        }
+      }
+    };
+  
     if (isDragging) {
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
@@ -86,7 +85,7 @@ const FloatingToggleButton = ({ isOpen, onClick, unreadCount = 0 }) => {
         document.removeEventListener('mouseup', handleMouseUp);
       };
     }
-  }, [isDragging, position, dragStart, hasMoved]);
+  }, [isDragging, position, dragStart, hasMoved, onClick]);
 
   // Handle window resize to keep button in bounds
   useEffect(() => {
