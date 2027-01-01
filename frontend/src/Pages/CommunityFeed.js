@@ -4,7 +4,6 @@ import GradientText from '../components/GradientText/GradientText';
 import Toast from '../components/Toast/Toast';
 import LoadingSpinner from '../components/Loading/LoadingSpinner';
 import './CSS/Community.css';
-import axiosInstance from '../utils/axiosConfig';
 
 // Attempt to import socket.io-client dynamically; fall back gracefully if not installed
 async function getSocket() {
@@ -31,7 +30,6 @@ function Avatar({ user, size=36, showName=true }){
 }
 
 function PostCard({ post, onLike, onOpenComments, isLiked }){
-  const [showActions, setShowActions] = useState(false);
   
   const timeAgo = (date) => {
     const seconds = Math.floor((new Date() - new Date(date)) / 1000);
@@ -201,13 +199,12 @@ export default function CommunityFeed(){
   const [likedPosts, setLikedPosts] = useState(new Set());
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('recent');
-  const [stats, setStats] = useState({ posts: 0, members: 0, comments: 0, likes: 0 });
+  const [, setStats] = useState({ posts: 0, members: 0, comments: 0, likes: 0 });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [activeMembers, setActiveMembers] = useState([]);
+  const [, setActiveMembers] = useState([]);
   const [currentUser, setCurrentUser] = useState(null);
 
   // Add this state for tracking post IDs
-  const [processedPosts] = useState(new Set());
 
   const token = useMemo(() => localStorage.getItem('token'), []);
 
@@ -259,8 +256,7 @@ export default function CommunityFeed(){
     loadStats();
   }, []);
 
-  const loadFeed = async (reset=false) => {
-    const p = reset ? 1 : page;
+  const loadFeed = React.useCallback(async (reset=false, p=1) => {
     setLoading(true);
     try {
       const res = await fetch(`${API_ENDPOINTS.communityFeed}?tab=${tab}&page=${p}&limit=10`, { headers: { 'Authorization': `Bearer ${token}` }});
@@ -283,9 +279,9 @@ export default function CommunityFeed(){
     } finally {
       setLoading(false);
     }
-  };
+  }, [tab, token]);
 
-  useEffect(() => { setPage(1); setHasMore(true); loadFeed(true); }, [tab]);
+  useEffect(() => { setPage(1); setHasMore(true); loadFeed(true); }, [loadFeed]);
 
   // Replace the existing socket useEffect
   useEffect(() => {
@@ -752,7 +748,7 @@ export default function CommunityFeed(){
 
             {hasMore && !loading && filteredPosts.length > 0 && (
               <div className="load-more-container" data-aos="fade-up">
-                <button onClick={()=>loadFeed(false)} className="btn-load-more">
+                <button onClick={()=>loadFeed(false, page)} className="btn-load-more">
                   <i className="fas fa-chevron-down"></i>
                   Load More Posts
                 </button>

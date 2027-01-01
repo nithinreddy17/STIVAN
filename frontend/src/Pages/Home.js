@@ -390,6 +390,7 @@ function Home() {
             
             {/* Score Display - Simple version without TiltedCard */}
             <div className="score-card">
+              <p>Heuristic score based on your description. Demand and success rates are unmeasured.</p>
               <div className="score-display">
                 <div className="score-value" style={{ color: getScoreColor(feedback.score) }}>
                   {feedback.score}
