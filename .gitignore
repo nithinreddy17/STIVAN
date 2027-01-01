@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+build/
+coverage/
+*.log
+*.bak
+
+# Local development and test output
+.env
+.env.*
+!.env.example
+.venv/
+*.db*
+*.sqlite*
+node_modules/
+dist/
+build/
+playwright-report/
+test-results/
