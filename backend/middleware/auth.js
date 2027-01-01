@@ -1,3 +1,4 @@
+const signingSecret = require('../config/signing');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { error } = require('../utils/response');
@@ -10,7 +11,7 @@ const auth = async (req, res, next) => {
 
     if (!token) return res.status(401).json(error('Access token required'));
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+    const decoded = jwt.verify(token, signingSecret());
 
     const user = await User.findById(decoded.userId).select('-password');
     if (!user) return res.status(401).json(error('User not found'));
