@@ -31,7 +31,6 @@ export const API_ENDPOINTS = {
   visionAnalyses: `${API_BASE_URL}/api/vision/analyses`,
   
   // Chat routes
-  CHAT: `${API_BASE_URL}/api/chat`,
   CHAT_CLEAR: `${API_BASE_URL}/api/chat/clear`,
   CHAT_HISTORY: `${API_BASE_URL}/api/chat/history`,
   chat: `${API_BASE_URL}/api/chat`,
