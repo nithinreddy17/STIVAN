@@ -19,12 +19,7 @@ const Footer = () => {
           </ul>
         </div>
         <div className="footer-section">
-          <h4>Connect With Us</h4>
-          <div className="social-links">
-            <a href="#"><i className="fab fa-twitter"></i></a>
-            <a href="#"><i className="fab fa-linkedin-in"></i></a>
-            <a href="#"><i className="fab fa-github"></i></a>
-          </div>
+          <a href="https://github.com/nithinreddy17/STIVAN">Project source</a>
         </div>
       </div>
     </footer>
