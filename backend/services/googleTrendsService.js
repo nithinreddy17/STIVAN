@@ -1,11 +1,11 @@
 // ==========================================
-// GOOGLE TRENDS INTEGRATION
+// KEYWORD HEURISTICS
 // ==========================================
-// Real market interest validation using actual search data
+// Legacy module name retained for compatibility
 
 /**
- * Analyze market interest using Google Trends
- * Returns real-time data on search popularity
+ * Apply illustrative keyword rules
+ * No external search data is fetched
  */
 const analyzeMarketInterest = async (ideaTitle, description) => {
   try {
@@ -191,28 +191,8 @@ const generateMarketInsights = (trendsData) => {
     };
   }
   
-  const insights = [];
-  
-  if (trendsData.searchInterest > 70) {
-    insights.push("✅ High search interest indicates strong market demand");
-  } else if (trendsData.searchInterest < 40) {
-    insights.push("⚠️ Low search interest - validate customer need before building");
-  }
-  
-  if (trendsData.trendDirection === 'Growing') {
-    insights.push("📈 Market is growing - good timing for entry");
-  } else if (trendsData.trendDirection === 'Declining') {
-    insights.push("📉 Market is declining - reconsider or find new angle");
-  }
-  
-  if (trendsData.competitionLevel === 'Very High') {
-    insights.push("⚠️ Very high competition - need strong differentiation");
-  } else if (trendsData.competitionLevel === 'Low') {
-    insights.push("✅ Lower competition - opportunity to establish leadership");
-  }
-  
   return {
-    summary: insights.join('\n'),
+    summary: "Keyword heuristic only. Interview customers to test demand, timing and competition.",
     score: trendsData.marketDemand,
     data: trendsData
   };

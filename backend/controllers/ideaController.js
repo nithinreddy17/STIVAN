@@ -35,13 +35,17 @@ const createAndEvaluateIdea = async (req, res) => {
       targetAudience,
       fullExplanation,
       summary
-    } = req.body;
+    } = req.body || {};
     
-    // Basic validation
-    if (!title || !description) {
-      return res.status(400).json({ 
-        error: 'Title and description are required' 
-      });
+    const validText = (v, limit) => typeof v === 'string' && v.trim() && v.length <= limit;
+    if (!validText(title, 200) || !validText(description, 10000) ||
+        [targetAudience, fullExplanation, summary].some(
+          v => v != null && (typeof v !== 'string' || v.length > 10000)) ||
+        (marketSize && !Idea.schema.path('marketSize').enumValues.includes(marketSize)) ||
+        (traction && !Idea.schema.path('traction').enumValues.includes(traction)) ||
+        (teamStrength != null && (!['string','number'].includes(typeof teamStrength) ||
+          !Number.isFinite(Number(teamStrength)) || Number(teamStrength)<1 || Number(teamStrength)>10))) {
+      return res.status(400).json({ error: 'Check title, description, team strength (1-10) and idea fields.' });
     }
 
     // Prefer explicit fields but allow compatibility with older frontend keys
@@ -63,7 +67,6 @@ const createAndEvaluateIdea = async (req, res) => {
       }
     };
 
-    console.log('🚀 STIVAN 2.0 - Evaluating idea:', title);
     const evaluation = await evaluateStartupIdea(ideaData);
     
     // Save to database with all comprehensive data
@@ -222,7 +225,12 @@ const reEvaluateIdea = async (req, res) => {
     // Update the idea with new evaluation
     idea.score = evaluation.score;
     idea.verdict = evaluation.verdict;
-    idea.suggestions = evaluation.suggestions;
+    idea.suggestions = evaluation.topRecommendations?.map(r => r.action) || evaluation.suggestions || [];
+    for (const field of ['investmentReadiness', 'reasoning', 'detailedAnalysis', 'marketResearch',
+      'financialProjections', 'swot', 'executionRoadmap', 'topRecommendations', 'executiveSummary',
+      'successProbability', 'competitivePosition', 'immediateNextSteps', 'evaluationMetadata']) {
+      idea[field] = evaluation[field];
+    }
     idea.breakdown = evaluation.breakdown;
     
     const updatedIdea = await idea.save();

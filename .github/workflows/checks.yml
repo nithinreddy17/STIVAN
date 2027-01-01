@@ -1,0 +1,28 @@
+name: Local checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      GENERATE_SOURCEMAP: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Backend
+        run: |
+          cd backend
+          npm ci --ignore-scripts
+          npm test
+          node demo-rubric.js
+      - name: Frontend
+        run: |
+          cd frontend
+          npm ci --ignore-scripts
+          npm test -- --watchAll=false --runInBand
+          npm run build

@@ -14,8 +14,8 @@ const Profile = () => {
   const [editingProfilePicture, setEditingProfilePicture] = useState('');
   const [toast, setToast] = useState({ show: false, message: '', type: '' });
   const [stats, setStats] = useState({ count: 0, avg: 0, top: 0 });
-  const [statsLoading, setStatsLoading] = useState(true);
-  const [statsError, setStatsError] = useState(null);
+  const [, setStatsLoading] = useState(true);
+  const [, setStatsError] = useState(null);
   const [ideas, setIdeas] = useState([]);
   const [ideasLoading, setIdeasLoading] = useState(true);
   const [currentPassword, setCurrentPassword] = useState('');

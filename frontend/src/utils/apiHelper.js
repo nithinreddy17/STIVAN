@@ -280,7 +280,7 @@ export const debounce = (func, wait = 300) => {
   };
 };
 
-export default {
+const apiHelper = {
   handleApiError,
   apiRequest,
   isAuthenticated,
@@ -293,3 +293,5 @@ export default {
   truncateText,
   debounce
 };
+
+export default apiHelper;

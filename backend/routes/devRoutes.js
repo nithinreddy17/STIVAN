@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const auth = require('../middleware/auth');
+router.use(auth, auth.adminOnly);
 const User = require('../models/User');
 const { success, error } = require('../utils/response');
 const { getMetrics } = require('../services/chatMetrics');
@@ -8,6 +10,7 @@ const { getMetrics } = require('../services/chatMetrics');
 router.post('/promote', async (req, res) => {
   try {
     const { email, role = 'admin' } = req.body;
+    if (!['user', 'moderator', 'admin'].includes(role)) return res.status(400).json(error('Invalid role'));
     if (!email) return res.status(400).json(error('Email required'));
     const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) return res.status(404).json(error('User not found'));

@@ -284,7 +284,8 @@ exports.getAnalysis = async (req, res) => {
   try {
     const { id } = req.params;
     
-    const idea = await Idea.findById(id);
+    if (!/^[a-f0-9]{24}$/i.test(id)) return res.status(400).json({error: "Invalid ID"});
+    const idea = await Idea.findOne({ _id: id, userId: req.user.userId });
     
     if (!idea) {
       return res.status(404).json({
@@ -312,9 +313,9 @@ exports.getAnalysis = async (req, res) => {
  */
 exports.getUserAnalyses = async (req, res) => {
   try {
-    const userId = req.user?._id;
+    const userId = req.user.userId;
     
-    const ideas = await Idea.find(userId ? { user: userId } : {})
+    const ideas = await Idea.find({ userId })
       .sort({ createdAt: -1 })
       .limit(50);
 

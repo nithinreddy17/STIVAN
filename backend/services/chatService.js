@@ -3,6 +3,7 @@ const genAI = require('../config/gemini');
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
 
 const getChatReply = async (message) => {
+  if (!process.env.GEMINI_API_KEY?.trim()) return 'Chat is disabled. The idea rubric is available offline.';
   try {
     // Get model and generate a response
     const model = genAI.getGenerativeModel({ model: MODEL });

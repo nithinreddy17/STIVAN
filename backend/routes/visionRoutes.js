@@ -1,3 +1,4 @@
+const auth = require('../middleware/auth');
 /**
  * STIVAN Vision Routes
  * Routes for legendary market analysis with STIVAN Analyst Zero
@@ -28,15 +29,15 @@ router.post('/evaluate', optionalAuth, visionController.evaluateWithVision);
 /**
  * @route   GET /api/vision/analysis/:id
  * @desc    Get specific analysis by ID
- * @access  Public
+ * @access  Owner only
  */
-router.get('/analysis/:id', visionController.getAnalysis);
+router.get('/analysis/:id', auth, visionController.getAnalysis);
 
 /**
  * @route   GET /api/vision/analyses
  * @desc    Get all analyses for current user
- * @access  Public (shows all if not logged in)
+ * @access  Owner only
  */
-router.get('/analyses', optionalAuth, visionController.getUserAnalyses);
+router.get('/analyses', auth, visionController.getUserAnalyses);
 
 module.exports = router;

@@ -187,35 +187,12 @@ const generateSuccessProbabilityViz = (probability) => {
   const segments = 20;
   const filled = Math.round((probability / 100) * segments);
   
-  let emoji, message, color;
-  if (probability >= 70) {
-    emoji = '🎯';
-    message = 'High probability of success!';
-    color = '#00C853';
-  } else if (probability >= 50) {
-    emoji = '💪';
-    message = 'Good chance with proper execution!';
-    color = '#FFD600';
-  } else if (probability >= 30) {
-    emoji = '🚀';
-    message = 'Challenging but achievable!';
-    color = '#FF6D00';
-  } else {
-    emoji = '💡';
-    message = 'Significant work needed!';
-    color = '#DD2C00';
-  }
-  
   return {
-    probability,
-    emoji,
-    message,
-    color,
-    visualBar: '▓'.repeat(filled) + '░'.repeat(segments - filled),
-    confidenceLevel: probability >= 70 ? 'High' : probability >= 50 ? 'Moderate' : 'Low',
-    recommendation: probability >= 60 ? 'Recommended to proceed' : 
-                     probability >= 40 ? 'Proceed with caution and validation' :
-                     'Focus on addressing key risks first'
+    probability, label: 'Heuristic index (0–100)', calibrated: false,
+    message: 'This score cannot predict startup success.', emoji: '📋', color: '#56657B',
+    confidenceLevel: 'Unmeasured',
+    recommendation: 'Validate the riskiest assumption with a customer interview.',
+    visualBar: '▓'.repeat(filled) + '░'.repeat(segments - filled)
   };
 };
 

@@ -43,7 +43,7 @@ const Landing = () => {
         <section className="landing-hero">
           <div className="new-bg-badge">✨ New Background</div>
           <h1>Don't just sit there, move your cursor!</h1>
-          <p className="lead">AI-powered startup idea validator and advisor — get instant feedback, suggestions, and a coachable chatbot to refine your idea.</p>
+          <p className="lead">Review a startup idea against a scoring rubric. Use the feedback to plan customer interviews.</p>
           <div className="cta-row">
             <button className="btn-get-started" onClick={() => navigate('/home')}>Get Started</button>
             <button className="btn-learn-more" onClick={() => navigate('/about')}>Learn More</button>

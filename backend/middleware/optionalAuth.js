@@ -1,3 +1,4 @@
+const signingSecret = require('../config/signing');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
@@ -13,7 +14,7 @@ module.exports = async function optionalAuth(req, res, next) {
     if (!token) return next();
 
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+      const decoded = jwt.verify(token, signingSecret());
       const user = await User.findById(decoded.userId).select('-password');
       if (user) {
         user.ensureDefaultPermissions && user.ensureDefaultPermissions();

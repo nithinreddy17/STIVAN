@@ -9,7 +9,7 @@ const GooeyNav = () => {
   const [indicatorStyle, setIndicatorStyle] = useState({});
   const itemRefs = useRef([]);
 
-  const navItems = [
+  const navItems = React.useMemo(() => [
     { 
       id: 'home', 
       label: 'Home', 
@@ -52,7 +52,7 @@ const GooeyNav = () => {
       path: '/about',
       color: '#fa709a'
     }
-  ];
+  ], []);
 
   useEffect(() => {
     // Find active index based on current path
@@ -61,7 +61,7 @@ const GooeyNav = () => {
       setActiveIndex(activeIdx);
       updateIndicator(activeIdx);
     }
-  }, [location.pathname]);
+  }, [location.pathname, navItems]);
 
   useEffect(() => {
     // Update indicator on mount and resize

@@ -22,8 +22,8 @@ const evaluateStartupIdea = async (ideaData) => {
     console.log('📊 Running 8-dimensional analysis...');
     const evaluation = await advancedEvaluate(ideaData);
     
-    // Step 2: Google Trends market research
-    console.log('🔍 Analyzing real market data...');
+    // Step 2: Keyword rubric
+    console.log('🔍 Analyzing idea keywords...');
     const marketTrends = await analyzeMarketInterest(
       ideaData.title, 
       ideaData.description
@@ -53,11 +53,13 @@ const evaluateStartupIdea = async (ideaData) => {
       breakdown: evaluation.breakdown,
       detailedAnalysis: evaluation.detailedAnalysis,
       
-      // Real market data
+      // Keyword-based assumptions
       marketResearch: {
         trends: marketTrends,
         insights: marketInsights,
-        validatedByRealData: true
+        validatedByRealData: false,
+        source: 'keyword_rules',
+        warning: 'No search volume or customer outcomes were measured.'
       },
       
       // Financial projections
@@ -105,10 +107,10 @@ const evaluateStartupIdea = async (ideaData) => {
       // Metadata
       evaluationMetadata: {
         version: '2.0',
-        evaluationType: 'Professional Multi-Dimensional',
+        evaluationType: 'Heuristic rubric',
         features: [
           '8-Dimensional Scoring',
-          'Real Market Data',
+          'Keyword rubric',
           'Financial Projections',
           'SWOT Analysis',
           'Execution Roadmap'
@@ -133,7 +135,11 @@ const evaluateStartupIdea = async (ideaData) => {
     
     // Fallback to basic evaluation if something fails
     console.log('⚠️ Falling back to basic evaluation...');
-    return await advancedEvaluate(ideaData);
+    return {
+      ...await advancedEvaluate(ideaData),
+      marketResearch: {source: 'unavailable', validatedByRealData: false},
+      evaluationMetadata: {version: '2.0', evaluationType: 'Basic rubric fallback', features: [], timestamp: new Date().toISOString()}
+    };
   }
 };
 
@@ -229,10 +235,10 @@ function generateExecutiveSummary(ideaData, evaluation, marketInsights, financia
     keyHighlights: [
       `Overall Score: ${score}/100 (${verdict})`,
       `Investment Readiness: ${evaluation.investmentReadiness}`,
-      `Market Demand: ${marketInsights?.score || 'Moderate'}/100`,
-      `3-Year Revenue Potential: $${Math.round((financials?.revenueProjections?.year3?.total || 0) / 1000)}K`,
+      `Keyword score: ${marketInsights?.score || 'Moderate'}/100`,
+      `Illustrative year-three revenue: $${Math.round((financials?.revenueProjections?.year3?.total || 0) / 1000)}K`,
       `Break-Even: ${financials?.breakEven?.month || 'TBD'} months`,
-      `Success Probability: ${calculateSuccessProbability(evaluation, marketInsights, financials)}%`
+      `Rubric index: ${calculateSuccessProbability(evaluation, marketInsights, financials)}/100 (uncalibrated)`
     ],
     
     strengths: swot?.swot?.strengths?.slice(0, 3).map(s => s.description) || [],
@@ -240,7 +246,7 @@ function generateExecutiveSummary(ideaData, evaluation, marketInsights, financia
     keyRisks: swot?.swot?.weaknesses?.filter(w => w.severity === 'High').slice(0, 3).map(w => w.description) || [],
     
     recommendation: score >= 75 
-      ? 'Strongly recommend pursuing this opportunity with immediate action on roadmap.'
+      ? 'Test the strongest assumptions with potential customers before committing funds.'
       : score >= 60
       ? 'Promising idea that requires validation and refinement before full commitment.'
       : score >= 40

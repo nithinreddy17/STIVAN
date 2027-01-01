@@ -7,7 +7,7 @@ require('dotenv').config();
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
-const devRoutes = require('./routes/devRoutes');
+require('./config/signing')();
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const { setIO } = require('./realtime/io');
 
@@ -63,7 +63,7 @@ async function connectDB() {
         serverSelectionTimeoutMS: 30000, // 30 seconds - enough for Atlas cold starts
         socketTimeoutMS: 45000,
       });
-      console.log('✅ Connected to MongoDB at:', uri.replace(/\/\/([^:]+):([^@]+)@/, '//$1:****@')); // Hide password in logs
+      console.log('Connected to MongoDB');
 
       mongoose.connection.on('connected', () => console.log('Mongoose connected to MongoDB'));
       mongoose.connection.on('error', (err) => console.error('MongoDB connection error:', err));
@@ -72,11 +72,10 @@ async function connectDB() {
       return;
     } catch (error) {
       console.error('❌ MongoDB connection failed:', error.message);
-      console.error('Connection URI pattern:', uri.split('@')[1] || 'localhost'); // Show only host part
       
       // Only fall back to in-memory if explicitly in development mode
-      if (process.env.NODE_ENV === 'production') {
-        console.error('🚫 In production mode - not falling back to in-memory DB. Exiting...');
+      if (process.env.NODE_ENV !== 'development' || process.env.ENABLE_MEMORY_DB !== '1') {
+        console.error('🚫 Not falling back to in-memory DB. Exiting...');
         throw error; // Fail fast in production
       }
       
@@ -97,7 +96,9 @@ async function connectDB() {
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
-app.use('/api/dev', require('./routes/devRoutes'));
+if (process.env.NODE_ENV === 'development' && process.env.ENABLE_DEV_ROUTES === '1') {
+  app.use('/api/dev', require('./routes/devRoutes'));
+}
 app.use('/api/ideas', require('./routes/ideaRoutes'));
 app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/community', require('./routes/communityRoutes'));
@@ -177,7 +178,7 @@ process.on('SIGINT', () => {
 async function startServer() {
   try {
     await connectDB();
-    server.listen(PORT, () => {
+    server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
       console.log(`🚀 Server is running on port ${PORT}`);
       console.log('📋 Available routes:');
 
@@ -203,7 +204,7 @@ async function startServer() {
       console.log('   - DELETE /api/admin/users/:userId');
 
       // Dev routes
-      console.log('   - GET /api/dev/some-dev-route');
+
 
       // Ideas routes (NEW)
       console.log('   - POST /api/ideas/evaluate');

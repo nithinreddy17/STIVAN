@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from 'react-router-dom';
+
 import "./CSS/VisionAnalysis.css";
 import Toast from "../components/Toast/Toast";
 import { API_ENDPOINTS } from "../config/api";
@@ -20,7 +20,7 @@ function VisionAnalysis() {
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState({ show: false, message: "", type: "" });
   const [activeTab, setActiveTab] = useState("overview"); // overview, competitors, insights, advice
-  const navigate = useNavigate();
+
 
   const showToast = (type, message) => {
     setToast({ show: true, type, message });

@@ -23,14 +23,14 @@ const Header = ({ setToken, onChatOpen }) => {
   const [showLogoutToast, setShowLogoutToast] = useState(false);
 
   // Navigation items
-  const navItems = [
+  const navItems = React.useMemo(() => [
     { label: 'Home', path: '/home', icon: 'fas fa-home' },
     { label: 'Vision', path: '/vision', icon: 'fas fa-brain' },
     { label: 'History', path: '/history', icon: 'fas fa-history' },
     { label: 'Chat', path: '/chat', icon: 'fas fa-comments' },
     { label: 'Community', path: '/community', icon: 'fas fa-users' },
     { label: 'About', path: '/about', icon: 'fas fa-info-circle' }
-  ];
+  ], []);
 
   // Sync active state with current route
   useEffect(() => {
@@ -39,7 +39,7 @@ const Header = ({ setToken, onChatOpen }) => {
       setActiveIndex(activeIdx);
       updateIndicator(activeIdx);
     }
-  }, [location.pathname]);
+  }, [location.pathname, navItems]);
 
   // Update indicator position on mount and resize
   useEffect(() => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { API_ENDPOINTS, API_CONFIG } from '../config/api';
+import { API_ENDPOINTS } from '../config/api';
 import './CSS/PageStyles.css';
 import './CSS/Auth.css';
 import './CSS/Home.css';
@@ -21,7 +21,7 @@ function Chat({ ideaId: ideaIdProp, ideaData: ideaDataProp, loadHistory = false 
   const [toast, setToast] = useState({ show: false, message: '', type: '' });
   const [isTyping, setIsTyping] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [conversations, setConversations] = useState([]);
+  const [conversations] = useState([]);
 
   const showToast = (type, message) => {
     setToast({ show: true, type, message });
@@ -122,7 +122,7 @@ function Chat({ ideaId: ideaIdProp, ideaData: ideaDataProp, loadHistory = false 
       } catch (err) {}
     };
     fetchIdea();
-  }, []);
+  }, [ideaDataProp, ideaId, loadHistory]);
 
   return (
     <div className="chat-page">

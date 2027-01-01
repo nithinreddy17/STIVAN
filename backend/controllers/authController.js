@@ -1,3 +1,4 @@
+const signingSecret = require('../config/signing');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { success, error } = require('../utils/response');
@@ -8,7 +9,7 @@ const { sendMail } = require('../services/mailer');
 const signToken = (user) =>
   jwt.sign(
     { userId: user._id, role: user.role },
-    process.env.JWT_SECRET || 'your-secret-key',
+    signingSecret(),
     { expiresIn: '7d' }
   );
 
